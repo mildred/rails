@@ -4,8 +4,8 @@ module ActiveStorage
   class Attached::Changes::CreateMany # :nodoc:
     attr_reader :name, :record, :attachables, :pending_uploads
 
-    def initialize(name, record, attachables, pending_uploads: [])
-      @name, @record, @attachables = name, record, Array(attachables)
+    def initialize(name, record, attachables, pending_uploads: [], key_prefix: "")
+      @name, @record, @attachables, @key_prefix = name, record, Array(attachables), key_prefix
       blobs.each(&:identify_without_saving)
       @pending_uploads = Array(pending_uploads) + subchanges_without_blobs
       attachments
@@ -34,7 +34,7 @@ module ActiveStorage
       end
 
       def build_subchange_from(attachable)
-        ActiveStorage::Attached::Changes::CreateOneOfMany.new(name, record, attachable)
+        ActiveStorage::Attached::Changes::CreateOneOfMany.new(name, record, attachable, key_prefix: @key_prefix)
       end
 
       def subchanges_without_blobs

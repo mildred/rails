@@ -7,8 +7,8 @@ module ActiveStorage
   class Attached::Changes::CreateOne # :nodoc:
     attr_reader :name, :record, :attachable
 
-    def initialize(name, record, attachable)
-      @name, @record, @attachable = name, record, attachable
+    def initialize(name, record, attachable, key_prefix: "")
+      @name, @record, @attachable, @key_prefix = name, record, attachable, key_prefix
       blob.identify_without_saving
     end
 
